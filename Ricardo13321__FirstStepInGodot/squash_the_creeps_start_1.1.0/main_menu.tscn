@@ -1,0 +1,125 @@
+[gd_scene load_steps=8 format=3 uid="uid://d01hb3w8uyx13"]
+
+[ext_resource type="FontFile" uid="uid://dbags1hy7fa1q" path="res://fonts/Montserrat-Medium.ttf" id="1_6vp1r"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_drvfd"]
+[ext_resource type="PackedScene" uid="uid://buh1vgxq0u3ag" path="res://art/player.glb" id="3_qyjln"]
+
+[sub_resource type="Theme" id="Theme_caj3o"]
+default_font = ExtResource("1_6vp1r")
+default_font_size = 22
+
+[sub_resource type="Animation" id="Animation_pc0gr"]
+resource_name = "Girado"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5708, -3.14159, 0), Vector3(-1.5708, -1.5708, 0), Vector3(-1.5708, 0, 0), Vector3(-1.5708, 1.5708, 0), Vector3(-1.5708, 3.14159, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jubfc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5708, -3.14159, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wsjm8"]
+_data = {
+"Girado": SubResource("Animation_pc0gr"),
+"RESET": SubResource("Animation_jubfc")
+}
+
+[node name="MainMenu" type="Node"]
+script = ExtResource("1_drvfd")
+
+[node name="UserInterface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_caj3o")
+
+[node name="Menu" type="ColorRect" parent="UserInterface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Label" type="Label" parent="UserInterface/Menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -14.0
+offset_right = 20.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Button" type="Button" parent="UserInterface/Menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.982919, 0.184037, 0, -0.184037, 0.982919, 0, 1, 2.1)
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="Node3D"]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+
+[node name="player" parent="Node3D/CharacterBody3D" instance=ExtResource("3_qyjln")]
+transform = Transform3D(-1, 1.50996e-07, 6.60024e-15, 0, -4.37114e-08, 1, 1.50996e-07, 1, 4.37114e-08, 0, 0, 0)
+metadata/_edit_group_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D/CharacterBody3D/player"]
+autoplay = "Girado"
+movie_quit_on_finish = true
+libraries = {
+"": SubResource("AnimationLibrary_wsjm8")
+}
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.861992, 0.506922, 0, -0.506922, 0.861992, 0, 2.88497, 5.21879)
+spot_range = 13.2955
+
+[connection signal="pressed" from="UserInterface/Menu/Button" to="." method="_on_button_pressed"]

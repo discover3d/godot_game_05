@@ -1,0 +1,238 @@
+[gd_scene load_steps=5 format=3 uid="uid://di66juccykxv7"]
+
+[ext_resource type="Script" path="res://DevTools/MapEditor/MapEditor.gd" id="1"]
+[ext_resource type="Script" path="res://DevTools/MapEditor/Cam/Cam.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://dv4r7nrdv28sg" path="res://Scenes/SimulationManager/TileMap/TileMapManager.tscn" id="4_hdech"]
+[ext_resource type="Theme" uid="uid://da02gjqpcj223" path="res://Resources/Themes/MapEditor.tres" id="5"]
+
+[node name="MapEditor" type="Node2D"]
+z_index = 10
+script = ExtResource("1")
+
+[node name="Cam" type="Camera2D" parent="."]
+visible = false
+zoom = Vector2(2, 2)
+script = ExtResource("2")
+
+[node name="UIElements" type="CanvasLayer" parent="."]
+
+[node name="MC" type="MarginContainer" parent="UIElements"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GC" type="GridContainer" parent="UIElements/MC"]
+layout_mode = 2
+columns = 4
+
+[node name="Info" type="VBoxContainer" parent="UIElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ChunkText" type="RichTextLabel" parent="UIElements/MC/GC/Info"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5")
+text = "Chunk: "
+fit_content = true
+scroll_active = false
+deselect_on_focus_loss_enabled = false
+
+[node name="CellText" type="RichTextLabel" parent="UIElements/MC/GC/Info"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5")
+text = "Cell: "
+fit_content = true
+scroll_active = false
+deselect_on_focus_loss_enabled = false
+
+[node name="ElevationText" type="RichTextLabel" parent="UIElements/MC/GC/Info"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5")
+text = "Elevation: 0"
+fit_content = true
+scroll_active = false
+deselect_on_focus_loss_enabled = false
+
+[node name="FilterText" type="RichTextLabel" parent="UIElements/MC/GC/Info"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5")
+text = "Filter: \"\""
+fit_content = true
+scroll_active = false
+deselect_on_focus_loss_enabled = false
+
+[node name="null" type="VBoxContainer" parent="UIElements/MC/GC/Info"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SaveInput" type="LineEdit" parent="UIElements/MC/GC/Info"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("5")
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UIElements/MC/GC/Info/SaveInput"]
+layout_mode = 0
+offset_top = -26.0
+offset_right = 355.0
+offset_bottom = 2.0
+theme = ExtResource("5")
+text = "Save Map"
+fit_content = true
+
+[node name="LoadInput" type="LineEdit" parent="UIElements/MC/GC/Info"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("5")
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UIElements/MC/GC/Info/LoadInput"]
+layout_mode = 0
+offset_top = -26.0
+offset_right = 355.0
+offset_bottom = 2.0
+theme = ExtResource("5")
+text = "Load Map"
+fit_content = true
+
+[node name="FilterInput" type="LineEdit" parent="UIElements/MC/GC/Info"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("5")
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UIElements/MC/GC/Info/FilterInput"]
+layout_mode = 0
+offset_top = -26.0
+offset_right = 355.0
+offset_bottom = 2.0
+theme = ExtResource("5")
+text = "Filter"
+fit_content = true
+
+[node name="GotoInput" type="LineEdit" parent="UIElements/MC/GC/Info"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("5")
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UIElements/MC/GC/Info/GotoInput"]
+layout_mode = 0
+offset_top = -26.0
+offset_right = 355.0
+offset_bottom = 2.0
+theme = ExtResource("5")
+text = "Go to:"
+fit_content = true
+
+[node name="null" type="VBoxContainer" parent="UIElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="null2" type="VBoxContainer" parent="UIElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SelectionUI" type="VBoxContainer" parent="UIElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TerrainSelect" type="OptionButton" parent="UIElements/MC/GC/SelectionUI"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="ItemList" type="ItemList" parent="UIElements/MC/GC/SelectionUI"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+icon_scale = 2.0
+
+[node name="BGElements" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="MC" type="MarginContainer" parent="BGElements"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="GC" type="GridContainer" parent="BGElements/MC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+
+[node name="null" type="VBoxContainer" parent="BGElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="null2" type="VBoxContainer" parent="BGElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="null3" type="VBoxContainer" parent="BGElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="UIBG" type="VBoxContainer" parent="BGElements/MC/GC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="BGElements/MC/GC/UIBG"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="TileMapManager" parent="." instance=ExtResource("4_hdech")]
+
+[connection signal="text_submitted" from="UIElements/MC/GC/Info/SaveInput" to="." method="_on_save_input_text_submitted"]
+[connection signal="text_submitted" from="UIElements/MC/GC/Info/LoadInput" to="." method="_on_load_input_text_submitted"]
+[connection signal="text_submitted" from="UIElements/MC/GC/Info/FilterInput" to="." method="_on_filter_input_text_submitted"]
+[connection signal="text_submitted" from="UIElements/MC/GC/Info/GotoInput" to="." method="_on_goto_input_text_submitted"]
+[connection signal="item_selected" from="UIElements/MC/GC/SelectionUI/TerrainSelect" to="." method="_on_terrain_select_item_selected"]
+[connection signal="item_selected" from="UIElements/MC/GC/SelectionUI/ItemList" to="." method="_on_item_list_item_selected"]
